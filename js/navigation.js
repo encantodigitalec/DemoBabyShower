@@ -36,7 +36,7 @@
     isOpening = true;
     openButton.disabled = true;
     resetScroll();
-    if (window.BirthdayMusic) window.BirthdayMusic.play();
+    if (window.BabyShowerMusic) window.BabyShowerMusic.play();
     openingScreen.classList.add('open-envelope');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.setTimeout(() => {

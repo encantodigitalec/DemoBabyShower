@@ -67,7 +67,7 @@
         		      --sobre-sello: #557896;
         		    }
 
-/* Tokens de sistema: los valores de color siguen conectados a config/theme.js. */
+/* Tokens de sistema conectados a config/baby-shower.js. */
 :root {
   --surface: var(--color-tarjeta-solida);
   --surface-soft: var(--color-tarjeta);

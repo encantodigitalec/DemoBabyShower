@@ -1,5 +1,5 @@
 /* Datos ficticios de las dos demos de baby shower de esta plantilla. */
-window.BIRTHDAY_CONFIG = {
+window.BABY_SHOWER_CONFIG = {
   demoEnabled: true,
   base: {
     celebrant: { name: 'Mateo', age: null, showAge: false },

@@ -1,7 +1,7 @@
 (function () {
-  const source = window.BIRTHDAY_CONFIG;
+  const source = window.BABY_SHOWER_CONFIG;
   if (!source || !source.base || typeof source.base !== 'object') {
-    throw new Error('Falta config/birthday.js o su configuración base.');
+    throw new Error('Falta config/baby-shower.js o su configuración base.');
   }
 
   const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -131,8 +131,7 @@
   }
 
   const presets = isObject(source.presets) ? source.presets : {};
-  const requestedDemos = new URLSearchParams(window.location.search).getAll('demo')
-    .map((value) => value === '15anios' ? '15anos' : value);
+  const requestedDemos = new URLSearchParams(window.location.search).getAll('demo');
   const validDemo = source.demoEnabled === true
     ? requestedDemos.find((value) => Object.prototype.hasOwnProperty.call(presets, value)) || ''
     : '';
@@ -222,5 +221,5 @@
   if (!isObject(resolved.theme)) resolved.theme = {};
   setTheme(resolved.theme);
   resolved.runtime = { demoEnabled: source.demoEnabled === true, isDemo: source.demoEnabled === true, demoId: validDemo || null };
-  window.BIRTHDAY = resolved;
+  window.BABY_SHOWER = resolved;
 })();

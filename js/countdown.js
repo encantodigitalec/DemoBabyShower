@@ -1,7 +1,7 @@
 (function () {
-  const birthday = window.BIRTHDAY || {};
-  const copy = birthday.copy || {};
-  const timestamp = birthday.event?.start ? new Date(birthday.event.start).getTime() : Number.NaN;
+  const babyShower = window.BABY_SHOWER || {};
+  const copy = babyShower.copy || {};
+  const timestamp = babyShower.event?.start ? new Date(babyShower.event.start).getTime() : Number.NaN;
   const section = document.querySelector('.countdown-section');
   const heading = section?.querySelector('h2');
   const message = section?.querySelector('p');
@@ -20,10 +20,10 @@
   let intervalId = 0;
   function showState(now) {
     if (countdown) countdown.hidden = true;
-    if (heading) heading.textContent = now >= (birthday.event?.end ? new Date(birthday.event.end).getTime() : Number.POSITIVE_INFINITY)
+    if (heading) heading.textContent = now >= (babyShower.event?.end ? new Date(babyShower.event.end).getTime() : Number.POSITIVE_INFINITY)
       ? (copy.countdownFinishedTitle || 'La celebración terminó')
       : (copy.countdownStarted || 'La celebración ya comenzó');
-    if (message) message.textContent = now >= (birthday.event?.end ? new Date(birthday.event.end).getTime() : Number.POSITIVE_INFINITY)
+    if (message) message.textContent = now >= (babyShower.event?.end ? new Date(babyShower.event.end).getTime() : Number.POSITIVE_INFINITY)
       ? (copy.countdownFinished || 'Gracias por ser parte de este recuerdo.')
       : (copy.countdownOngoing || 'El mejor momento es compartirlo contigo.');
     if (intervalId) window.clearInterval(intervalId);

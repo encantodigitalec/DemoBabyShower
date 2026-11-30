@@ -1,12 +1,12 @@
 (function () {
   const link = document.getElementById('whatsappLink');
   if (!link) return;
-  const birthday = window.BIRTHDAY || {};
-  const labels = birthday.labels || {};
-  const phone = String(birthday.rsvp?.whatsappPhone || birthday.rsvp?.phone || '').replace(/\D/g, '');
+  const babyShower = window.BABY_SHOWER || {};
+  const labels = babyShower.labels || {};
+  const phone = String(babyShower.rsvp?.whatsappPhone || babyShower.rsvp?.phone || '').replace(/\D/g, '');
   const demoNotice = document.getElementById('rsvpDemoNotice');
-  if (birthday.rsvp?.demoMode) {
-    const message = birthday.rsvp?.message || `Hola, confirmo mi asistencia al baby shower de ${birthday.celebrant?.name || 'Nombre'}. Mi nombre es:`;
+  if (babyShower.rsvp?.demoMode) {
+    const message = babyShower.rsvp?.message || `Hola, confirmo mi asistencia al baby shower de ${babyShower.celebrant?.name || 'Nombre'}. Mi nombre es:`;
     link.href = '#';
     link.textContent = labels.whatsapp || 'Ver confirmación de ejemplo';
     if (demoNotice) {
@@ -25,8 +25,8 @@
     if (section) section.hidden = true;
     return;
   }
-  const name = birthday.celebrant?.name || 'Nombre';
-  const message = birthday.rsvp?.message || `Hola, confirmo mi asistencia al baby shower de ${name}. Mi nombre es:`;
+  const name = babyShower.celebrant?.name || 'Nombre';
+  const message = babyShower.rsvp?.message || `Hola, confirmo mi asistencia al baby shower de ${name}. Mi nombre es:`;
   link.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
   link.textContent = labels.whatsapp || 'Confirmar por WhatsApp';
 })();

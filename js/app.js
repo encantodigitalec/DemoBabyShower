@@ -1,12 +1,12 @@
 (function () {
-  const birthday = window.BIRTHDAY || {};
-  const celebrant = birthday.celebrant || {};
-  const labels = birthday.labels || {};
-  const copy = birthday.copy || {};
-  const event = birthday.event || {};
-  const sections = birthday.sections || {};
+  const babyShower = window.BABY_SHOWER || {};
+  const celebrant = babyShower.celebrant || {};
+  const labels = babyShower.labels || {};
+  const copy = babyShower.copy || {};
+  const event = babyShower.event || {};
+  const sections = babyShower.sections || {};
   const locations = Array.isArray(event.locations) ? event.locations : [];
-  const media = birthday.media || {};
+  const media = babyShower.media || {};
   const name = celebrant.name || 'Nombre';
   const byId = (id) => document.getElementById(id);
   const set = (selector, value) => document.querySelectorAll(selector).forEach((element) => {
@@ -77,13 +77,13 @@
   set('.final-highlight', copy.finalHighlight || '¡Nos vemos en la fiesta!');
   set('.event-details-section > p:not(.event-intro)', copy.eventDetails);
   set('.event-intro', copy.introduction || `Acompáñanos a celebrar la llegada de ${name}.`);
-  set('#dressCodeTitle', birthday.dressCode?.title || copy.dressCodeTitle || 'Código de vestimenta');
-  set('#dressCodeDescription', birthday.dressCode?.description || '');
+  set('#dressCodeTitle', babyShower.dressCode?.title || copy.dressCodeTitle || 'Código de vestimenta');
+  set('#dressCodeDescription', babyShower.dressCode?.description || '');
   set('#rsvpTitle', copy.rsvpTitle || 'Confirma tu asistencia');
-  set('#rsvpMessage', birthday.rsvp?.deadline
-    ? `Confirma tu asistencia antes del ${birthday.rsvp.deadline}. ¡Te esperamos!`
-    : (birthday.rsvp?.message || `Confirma tu asistencia al baby shower de ${name}.`));
-  set('#giftsMessage', birthday.gifts?.message || '');
+  set('#rsvpMessage', babyShower.rsvp?.deadline
+    ? `Confirma tu asistencia antes del ${babyShower.rsvp.deadline}. ¡Te esperamos!`
+    : (babyShower.rsvp?.message || `Confirma tu asistencia al baby shower de ${name}.`));
+  set('#giftsMessage', babyShower.gifts?.message || '');
   set('.closing-copy', copy.closing);
 
   const eventCards = [...document.querySelectorAll('.event-large-card')];
@@ -171,7 +171,7 @@
   if (agendaSection) agendaSection.hidden = !(event.agenda || []).length;
 
   const dressColors = byId('dressColors');
-  if (dressColors) (birthday.dressCode?.reservedColors || []).forEach((entry) => {
+  if (dressColors) (babyShower.dressCode?.reservedColors || []).forEach((entry) => {
     const item = document.createElement('li');
     const swatch = document.createElement('span');
     swatch.className = 'dress-color-swatch';
@@ -183,9 +183,9 @@
     dressColors.append(item);
   });
   const dressSection = document.querySelector('[data-section="dressCode"]');
-  if (dressSection) dressSection.hidden = !(birthday.dressCode?.description || '').trim() && !(birthday.dressCode?.reservedColors || []).length;
+  if (dressSection) dressSection.hidden = !(babyShower.dressCode?.description || '').trim() && !(babyShower.dressCode?.reservedColors || []).length;
 
-  const bank = birthday.gifts?.bank;
+  const bank = babyShower.gifts?.bank;
   const giftValues = {
     bank: isPlainObject(bank) ? bank.name : '',
     accountHolder: isPlainObject(bank) ? bank.accountHolder : '',
@@ -201,7 +201,7 @@
   const giftsSection = document.querySelector('[data-section="gifts"]');
   const hasBankData = Object.values(giftValues).some(Boolean);
   const giftMethods = byId('giftMethods');
-  if (giftMethods) (birthday.gifts?.methods || []).forEach((method) => {
+  if (giftMethods) (babyShower.gifts?.methods || []).forEach((method) => {
     const article = document.createElement('article');
     article.className = 'gift-method';
     const heading = document.createElement('h3');
@@ -211,9 +211,9 @@
     article.append(heading, description);
     giftMethods.append(article);
   });
-  if (giftsSection) giftsSection.hidden = !(birthday.gifts?.message || '').trim() && !(birthday.gifts?.methods || []).length && !hasBankData;
+  if (giftsSection) giftsSection.hidden = !(babyShower.gifts?.message || '').trim() && !(babyShower.gifts?.methods || []).length && !hasBankData;
   const bankDisclosure = document.querySelector('.bank-disclosure');
-  if (bankDisclosure) bankDisclosure.hidden = !sections.bank || !sections.gifts || !hasBankData || birthday.runtime?.isDemo;
+  if (bankDisclosure) bankDisclosure.hidden = !sections.bank || !sections.gifts || !hasBankData || babyShower.runtime?.isDemo;
 
   const closingImageSection = document.querySelector('[data-section="closingImage"]');
   const closingImage = closingImageSection?.querySelector('img');
@@ -230,7 +230,7 @@
     brand.addEventListener('error', () => { brand.hidden = true; }, { once: true });
   } else if (brand) brand.hidden = true;
 
-  const audio = byId('birthdayAudio');
+  const audio = byId('babyShowerAudio');
   const audioSource = audio?.querySelector('source');
   const musicButton = byId('musicButton');
   if (audio && audioSource && media.music) {
@@ -245,16 +245,16 @@
   if (musicButton) musicButton.setAttribute('aria-label', labels.musicPlay || 'Reproducir música');
 
   const mapButton = byId('openMapModal');
-  const validCoordinates = Number.isFinite(birthday.map?.latitude) && Number.isFinite(birthday.map?.longitude);
+  const validCoordinates = Number.isFinite(babyShower.map?.latitude) && Number.isFinite(babyShower.map?.longitude);
   if (mapButton) {
-    mapButton.hidden = !validCoordinates && !birthday.map?.mapsUrl && !birthday.map?.addressText;
-    mapButton.textContent = birthday.map?.addressText ? `${labels.map || 'Ver ubicación'} · ${birthday.map.addressText}` : (labels.map || 'Ver ubicación');
+    mapButton.hidden = !validCoordinates && !babyShower.map?.mapsUrl && !babyShower.map?.addressText;
+    mapButton.textContent = babyShower.map?.addressText ? `${labels.map || 'Ver ubicación'} · ${babyShower.map.addressText}` : (labels.map || 'Ver ubicación');
   }
   set('#openGoogleMaps', labels.mapsOpen || 'Abrir en Google Maps');
   set('#calendarLink', labels.calendar || 'Agregar fecha al calendario');
   set('#whatsappLink', labels.whatsapp || 'Confirmar por WhatsApp');
   const mapsOpenLink = byId('openGoogleMaps');
-  if (mapsOpenLink && birthday.map?.mapsUrl) mapsOpenLink.href = birthday.map.mapsUrl;
+  if (mapsOpenLink && babyShower.map?.mapsUrl) mapsOpenLink.href = babyShower.map.mapsUrl;
 
   document.querySelectorAll('[data-section]').forEach((section) => {
     if (sections[section.dataset.section] === false) section.hidden = true;

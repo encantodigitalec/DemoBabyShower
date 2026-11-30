@@ -1,7 +1,7 @@
 (function () {
-  const config = window.BIRTHDAY?.media || {};
-  const labels = window.BIRTHDAY?.labels || {};
-  const audio = document.getElementById('birthdayAudio');
+  const config = window.BABY_SHOWER?.media || {};
+  const labels = window.BABY_SHOWER?.labels || {};
+  const audio = document.getElementById('babyShowerAudio');
   const button = document.getElementById('musicButton');
   if (!audio || !config.music) {
     if (button) button.hidden = true;
@@ -47,5 +47,5 @@
     button.title = 'No se pudo cargar el archivo de música.';
   });
   if (button) button.addEventListener('click', toggle);
-  window.BirthdayMusic = { play, toggle };
+  window.BabyShowerMusic = { play, toggle };
 })();

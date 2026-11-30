@@ -1,21 +1,21 @@
 (function () {
   const link = document.getElementById('calendarLink');
   if (!link) return;
-  const birthday = window.BIRTHDAY || {};
-  const startDate = new Date(birthday.event?.start || Number.NaN);
+  const babyShower = window.BABY_SHOWER || {};
+  const startDate = new Date(babyShower.event?.start || Number.NaN);
   if (!Number.isFinite(startDate.getTime())) {
     link.hidden = true;
     return;
   }
-  const configuredEnd = birthday.event?.end ? new Date(birthday.event.end) : null;
+  const configuredEnd = babyShower.event?.end ? new Date(babyShower.event.end) : null;
   const endDate = configuredEnd && Number.isFinite(configuredEnd.getTime())
     ? configuredEnd
     : new Date(startDate.getTime() + 4 * 60 * 60 * 1000);
   const format = (date) => date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
-  const location = birthday.event?.locations?.[0] || {};
+  const location = babyShower.event?.locations?.[0] || {};
   const params = new URLSearchParams({
     action: 'TEMPLATE',
-    text: `${birthday.copy?.eventTitle || 'Baby shower'} · ${birthday.celebrant?.name || 'Nombre'}`,
+    text: `${babyShower.copy?.eventTitle || 'Baby shower'} · ${babyShower.celebrant?.name || 'Nombre'}`,
     dates: `${format(startDate)}/${format(endDate)}`,
     location: [location.name, location.address].filter(Boolean).join(', ')
   });

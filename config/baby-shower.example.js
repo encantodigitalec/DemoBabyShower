@@ -1,5 +1,5 @@
 /* Contrato de ejemplo para personalizar esta plantilla con datos de un cliente. */
-window.BIRTHDAY_CONFIG = {
+window.BABY_SHOWER_CONFIG = {
   demoEnabled: false,
   base: {
     celebrant: { name: 'Nombre del bebé', age: null, showAge: false },

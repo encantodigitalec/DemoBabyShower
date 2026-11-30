@@ -1,5 +1,5 @@
 (function () {
-  const config = window.BIRTHDAY?.map || {};
+  const config = window.BABY_SHOWER?.map || {};
   const openButton = document.getElementById('openMapModal');
   const closeButton = document.getElementById('closeMapModal');
   const modal = document.getElementById('mapModal');
