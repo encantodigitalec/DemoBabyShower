@@ -133,20 +133,15 @@
   const celebrationItems = byId('celebrationItems');
   const celebrationSection = document.querySelector('[data-section="celebration"]');
   if (celebrationItems && Array.isArray(copy.celebration)) {
+    const celebrationIcons = byId('celebrationIcons').content.children;
     copy.celebration.slice(0, 3).forEach((item, index) => {
       const card = document.createElement('article');
       card.className = 'celebration-card';
-      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      icon.setAttribute('viewBox', '0 0 48 48');
-      icon.setAttribute('aria-hidden', 'true');
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', ['M24 5v9m0 20v9M5 24h9m20 0h9M11 11l6 6m14 14 6 6m0-26-6 6M17 31l-6 6', 'M8 15h32v25H8zM5 11h38v7H5zM24 11v29M24 11c-10 0-15-1-15-5s7-4 15 5Zm0 0c10 0 15-1 15-5s-7-4-15 5Z', 'M8 20h32M12 20v21h24V20M24 20v21M7 13h34v7H7zM24 13c-8 0-12-1-12-5s6-3 12 5Zm0 0c8 0 12-1 12-5s-6-3-12 5Z'][index] || 'M24 5v9m0 20v9M5 24h9m20 0h9M11 11l6 6m14 14 6 6m0-26-6 6M17 31l-6 6');
-      icon.append(path);
       const title = document.createElement('h3');
       title.textContent = item.title || '';
       const description = document.createElement('p');
       description.textContent = item.text || '';
-      card.append(icon, title, description);
+      card.append(celebrationIcons[index].cloneNode(true), title, description);
       celebrationItems.append(card);
     });
   }

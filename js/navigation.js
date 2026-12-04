@@ -29,6 +29,22 @@
       if (!target.hidden) observer.observe(target);
     });
   }
+  function observeIcons() {
+    if (!('IntersectionObserver' in window)) return;
+    const syncTabVisibility = () => invitation.classList.toggle('icons-paused', document.hidden);
+    const minimumVisibility = 0.25;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, intersectionRatio }) => {
+        target.classList.toggle('is-icon-visible', intersectionRatio >= minimumVisibility);
+      });
+    }, { threshold: minimumVisibility });
+
+    syncTabVisibility();
+    document.addEventListener('visibilitychange', syncTabVisibility);
+    invitation.querySelectorAll('[data-icon-motion]').forEach((icon) => {
+      if (!icon.closest('[hidden]')) observer.observe(icon);
+    });
+  }
   window.addEventListener('load', resetScroll);
   window.addEventListener('pageshow', resetScroll);
   openButton.addEventListener('click', () => {
@@ -47,6 +63,7 @@
       invitation.setAttribute('aria-hidden', 'false');
       document.querySelector('.hero h1')?.focus({ preventScroll: true });
       observeSections();
+      observeIcons();
     }, reducedMotion ? 100 : 790);
   });
   content?.addEventListener('scroll', () => {
